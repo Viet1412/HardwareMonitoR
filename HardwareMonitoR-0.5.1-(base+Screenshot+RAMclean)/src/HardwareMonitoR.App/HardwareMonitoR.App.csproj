@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>HardwareMonitoR</AssemblyName>
+    <RootNamespace>HardwareMonitoR.App</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <!-- Version and warning policy: see Directory.Build.props in the folder above src. -->
+    <!-- DPI awareness (PerMonitorV2) is set in code at the start of Program.Main, not in app.manifest, which keeps the WFO0003 build warning away. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- The first restore on your computer writes packages.lock.json; later restores must match it. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HardwareMonitoR.Core\HardwareMonitoR.Core.csproj" />
+    <!-- Exact version, newest stable seen on nuget.org (0.9.6). Not restored in the build sandbox. -->
+    <PackageReference Include="LibreHardwareMonitorLib" Version="[0.9.6]" />
+  </ItemGroup>
+</Project>

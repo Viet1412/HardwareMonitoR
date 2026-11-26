@@ -1,0 +1,54 @@
+# HardwareMonitoR user guide
+
+## Start
+1. Unzip the folder where you keep programs, not in a protected place like Program Files.
+2. Exit the app if it is running, then double-click Start.cmd.
+3. The first run asks (Y/N) to download the .NET build tools into this folder (large, needs internet), then builds the app (a few minutes).
+4. Windows shows one permission prompt (UAC) on the first start and again after each rebuild. Say yes.
+
+## Use
+The widget shows charts in sections. Each section has lines for sensors such as download speed, CPU load or GPU temperature. Beside each chart are the current numbers, each with its sensor name.
+The three buttons at the bottom right are menu, lock and settings.
+The first start is unlocked, so you can drag the widget into place. Click the lock button when done.
+
+## Tray menu
+Right-click or left-click the tray icon. It offers: Move / resize widget, Settings, Hide or Show widget, Opacity, Polling period, Ping source, ICMP target, Keep at bottom when locked, Start with Windows, Write debug log, Remove everything, Exit.
+
+## Settings
+Open Settings from the tray menu or the gear button.
+- Drag the title bar to move this window, its edges to resize it. Size is remembered, position is not.
+- Pick a section on the left; tick sensors in the middle list to add or remove lines. Name the section in its Name box (empty shows Section N).
+- On the right set the section height (40 to 400, default 80), the scale (Auto or Fixed), the unit, and each line.
+- A Fixed scale is read in the section unit: 160 with Unit GB means 160 GB, with MB or Auto 160 MB. The unit only affects memory lines.
+- Click a line's color square to change it. The picker has a color area, a hue bar, a hex box (such as #FF9F43) and quick colors; any color is allowed.
+- Untick "Show line" for a number with no chart line; it no longer disturbs the scale.
+- GPU lines "GPU N (adapter name)" come from Windows; N follows the alphabetical order of names. "<GPU name> GPU Memory Used", "Free", "Total" and D3D lines need administrator rights. A GPU line in MHz is a clock, not memory.
+- Drag a line row to reorder lines; its bin icon removes it.
+- Add Section adds a section. Drag a section row to move it; its bin icon deletes it. Up to 10 sections and 8 lines each.
+- Presets save and load whole layouts. Export writes one to your Desktop; Import reads a file or zip from there.
+- Rescan (bottom row) looks for sensors again, for example after you plug in a device.
+
+## Move and resize
+Choose Move / resize widget (or press Ctrl+Alt+M). Drag to move. Drag the left or right edge to change the width. Drag the dotted line to set the number column (80 to 400); double-click it for automatic width. Press Ctrl+Alt+M or the lock button to finish.
+
+## Administrator start
+Start.cmd creates a Windows start task so the app runs with administrator rights without asking each time; hardware sensors such as temperatures need them. If you decline the prompt, the app starts without them and the tray item "Start with Windows" is greyed out; run Start.cmd again and accept to fix that.
+Start with Windows turns automatic start at sign-in on or off.
+
+## PawnIO driver
+CPU temperature, power and clock readings need the PawnIO driver (pawnio.eu). If it is missing, Start.cmd asks (Y/N) and installs it with winget (namazso.PawnIO) in the same permission prompt; N asks again next time. If CPU readings stay empty, restart Windows once. Manual install: winget install namazso.PawnIO in an administrator terminal.
+
+## Keep it small
+Run Clean.cmd to remove build leftovers and, if you wish, the build tools (downloaded again when needed). It never removes the app or your settings.
+
+## Update
+Exit the app, unzip the new version over the old folder, and run Start.cmd. It rebuilds if the source changed.
+
+## Remove everything
+Use Remove everything in the tray menu, or run Uninstall.cmd. It lists what will be deleted: the folder, your settings and logs, the start task, driver services that the sensor library added, the PawnIO driver if this app installed it, and the changed folder permission. Tick "Save a copy of my data first" for a backup zip on your Desktop. Nothing outside this list is touched.
+
+## Limits
+- Windows 11 on 64-bit PCs only.
+- Temperatures, power and fans depend on your hardware and need administrator rights.
+- The app does not use the internet, apart from pinging for the network delay.
+- Check.cmd runs the self-tests, for people who change the code.

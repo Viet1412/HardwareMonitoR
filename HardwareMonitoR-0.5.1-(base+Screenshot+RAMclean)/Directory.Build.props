@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- VERSION: change the number on the next line, and only there. It is shown at the top of the tray menu, in the tray tooltip and in the file properties of HardwareMonitoR.exe. Use three parts: major.minor.patch -->
+    <Version>0.5.1</Version>
+    <Product>HardwareMonitoR</Product>
+    <!-- WARNINGS: shown in the build output for information, never fatal. Do not set TreatWarningsAsErrors to true in a project file. -->
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <CodeAnalysisTreatWarningsAsErrors>false</CodeAnalysisTreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>
